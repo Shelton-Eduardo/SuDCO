@@ -1,0 +1,8 @@
+Executable/
+Build/
+
+# Compiled binaries & object files
+*.exe
+*.obj
+*.o
+*.out
