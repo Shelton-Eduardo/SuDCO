@@ -3,7 +3,8 @@
         {
             "name": "Win32",
             "includePath": [
-                "${workspaceFolder}/include/**"
+                "${workspaceFolder}/include/**",
+                "${workspaceFolder}/Libs/SuSDT/include/**"
             ],
             "defines": [
                 "_DEBUG",
@@ -19,7 +20,8 @@
         {
             "name": "Linux",
             "includePath": [
-                "${workspaceFolder}/include/**"
+                "${workspaceFolder}/include/**",
+                "${workspaceFolder}/Libs/SuSDT/include/**"
             ],
             "defines": [
                 "_DEBUG"

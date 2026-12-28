@@ -14,7 +14,9 @@
                     "-s",
                     "-fdiagnostics-color=always",
                     "${workspaceFolder}\\src\\*.cpp",
+                    "${workspaceFolder}\\Libs\\SuSDT\\src\\*.cpp",
                     "-I${workspaceFolder}\\include",
+                    "-I${workspaceFolder}\\Libs\\SuSDT\\include",
                     "-o",
                     "${workspaceFolder}\\Executables\\main.exe"
                 ],
@@ -31,7 +33,9 @@
                     "-s",
                     "-fdiagnostics-color=always",
                     "${workspaceFolder}/src/*.cpp",
+                    "${workspaceFolder}/Libs/SuSDT/src/*.cpp",
                     "-I${workspaceFolder}/include",
+                    "-I${workspaceFolder}/Libs/SuSDT/include",
                     "-o",
                     "${workspaceFolder}/Executables/main"
                 ],
@@ -60,7 +64,9 @@
                     "-O0",
                     "-fdiagnostics-color=always",
                     "${workspaceFolder}\\src\\*.cpp",
+                    "${workspaceFolder}\\Libs\\SuSDT\\src\\*.cpp",
                     "-I${workspaceFolder}\\include",
+                    "-I${workspaceFolder}\\Libs\\SuSDT\\include",
                     "-o",
                     "${workspaceFolder}\\Executables\\main_debug.exe"
                 ],
@@ -76,7 +82,9 @@
                     "-O0",
                     "-fdiagnostics-color=always",
                     "${workspaceFolder}/src/*.cpp",
+                    "${workspaceFolder}/Libs/SuSDT/src/*.cpp",
                     "-I${workspaceFolder}/include",
+                    "-I${workspaceFolder}/Libs/SuSDT/include",
                     "-o",
                     "${workspaceFolder}/Executables/main_debug"
                 ],

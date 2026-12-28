@@ -1,7 +1,7 @@
-#ifndef GRAPHICS_INTERFAINCE_IMPLEMENTATION
-#define GRAPHICS_INTERFAINCE_IMPLEMENTATION
+#ifndef GRAPHICS_INTERFACE_IMPLEMENTATION
+#define GRAPHICS_INTERFACE_IMPLEMENTATION
 
-#ifndef GRAPHICS_INTERFAINCE_HPP
+#ifndef GRAPHICS_INTERFACE_HPP
     #include "sudco.hpp"
 #endif
 
@@ -370,6 +370,32 @@ namespace co{
         LeftControl = 0xA2, RightControl = 0xA3,
         LeftAlt     = 0xA4, RightAlt     = 0xA5
     };
+}
+
+namespace co::Status{
+    /*
+    0b 0000 ' 0000
+       ││││   │││└─ Bit 0: Running      (0 = Stopped,   1 = Running)
+       ││││   ││└── Bit 1: Fullscreen   (0 = Windowed,  1 = Fullscreen)
+       ││││   │└─── Bit 2: Focused      (0 = Unfocused, 1 = Focused)
+       ││││   └──── Bit 3: Minimized    (0 = Visible,   1 = Minimized / Hidden)
+       │││└──────── Bit 4: Resized      (0 = Unchanged, 1 = Dimensions changed)
+       ││└───────── Bit 5: Dirty        (0 = Clean,     1 = Needs redraw / present)
+       │└────────── Bit 6: Paused       (0 = Active,    1 = Logic paused, window open)
+       └─────────── Bit 7: CursorShown  (0 = Hidden,    1 = Visible)
+    */
+    enum class WindowState : std::uint8_t {
+        None        = 0,
+        Running     = 1u << 0, // 0b0000'0001
+        Fullscreen  = 1u << 1, // 0b0000'0010
+        Focused     = 1u << 2, // 0b0000'0100
+        Minimized   = 1u << 3, // 0b0000'1000
+        Resized     = 1u << 4, // 0b0001'0000
+        Dirty       = 1u << 5, // 0b0010'0000
+        Paused      = 1u << 6, // 0b0100'0000
+        CursorShown = 1u << 7  // 0b1000'0000
+    };
+    enum class RecordingState : std::uint8_t{Idle = 0, Preparing = 1, Recording = 2, Playing = 3};
 }
 
 #endif
