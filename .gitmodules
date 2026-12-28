@@ -1,3 +1,6 @@
 [submodule "Libs/SuSDT"]
 	path = Libs/SuSDT
 	url = https://github.com/Shelton-Eduardo/SuSDT
+[submodule "Libs/SuDOs"]
+	path = Libs/SuDOs
+	url = https://github.com/Shelton-Eduardo/SuDOs
