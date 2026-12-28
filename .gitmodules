@@ -1,0 +1,3 @@
+[submodule "Libs/SuSDT"]
+	path = Libs/SuSDT
+	url = https://github.com/Shelton-Eduardo/SuSDT
