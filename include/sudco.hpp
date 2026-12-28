@@ -57,6 +57,7 @@ namespace co::Status{
         std::uint64_t keys_held[4];
         std::uint64_t keys_released[4];
         co::mouse mouse;
+        std::uint32_t dt;
     };
 }
 
@@ -110,6 +111,7 @@ namespace co::Engine{
             std::uint64_t keys_released[4]; // Input Event 72 - 103 
             co::PRIVATE_DETAILS::WCHAR_T titlebar;
             co::PRIVATE_DETAILS::native_handle* hconsole;
+            co::Status::Replay* recording_buffer;
             co::cell* buffer;
             const std::uint32_t ScreenWidth;  // Original Intended Size
             const std::uint32_t ScreenHeight; // Original Intended Size

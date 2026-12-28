@@ -4,7 +4,8 @@
             "name": "Win32",
             "includePath": [
                 "${workspaceFolder}/include/**",
-                "${workspaceFolder}/Libs/SuSDT/include/**"
+                "${workspaceFolder}/Libs/SuSDT/include/**",
+                "${workspaceFolder}/Libs/SuDOs/include/**"
             ],
             "defines": [
                 "_DEBUG",
@@ -21,7 +22,8 @@
             "name": "Linux",
             "includePath": [
                 "${workspaceFolder}/include/**",
-                "${workspaceFolder}/Libs/SuSDT/include/**"
+                "${workspaceFolder}/Libs/SuSDT/include/**",
+                "${workspaceFolder}/Libs/SuDOs/include/**"
             ],
             "defines": [
                 "_DEBUG"

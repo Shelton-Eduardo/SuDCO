@@ -15,8 +15,10 @@
                     "-fdiagnostics-color=always",
                     "${workspaceFolder}\\src\\*.cpp",
                     "${workspaceFolder}\\Libs\\SuSDT\\src\\*.cpp",
+                    "${workspaceFolder}\\Libs\\SuDOs\\src\\*.cpp",
                     "-I${workspaceFolder}\\include",
                     "-I${workspaceFolder}\\Libs\\SuSDT\\include",
+                    "-I${workspaceFolder}\\Libs\\SuDOs\\include",
                     "-o",
                     "${workspaceFolder}\\Executables\\main.exe"
                 ],
@@ -34,8 +36,10 @@
                     "-fdiagnostics-color=always",
                     "${workspaceFolder}/src/*.cpp",
                     "${workspaceFolder}/Libs/SuSDT/src/*.cpp",
+                    "${workspaceFolder}/Libs/SuDOs/src/*.cpp",
                     "-I${workspaceFolder}/include",
                     "-I${workspaceFolder}/Libs/SuSDT/include",
+                    "-I${workspaceFolder}/Libs/SuDOs/include",
                     "-o",
                     "${workspaceFolder}/Executables/main"
                 ],
@@ -65,8 +69,10 @@
                     "-fdiagnostics-color=always",
                     "${workspaceFolder}\\src\\*.cpp",
                     "${workspaceFolder}\\Libs\\SuSDT\\src\\*.cpp",
+                    "${workspaceFolder}\\Libs\\SuDOs\\src\\*.cpp",
                     "-I${workspaceFolder}\\include",
                     "-I${workspaceFolder}\\Libs\\SuSDT\\include",
+                    "-I${workspaceFolder}\\Libs\\SuDOs\\include",
                     "-o",
                     "${workspaceFolder}\\Executables\\main_debug.exe"
                 ],
@@ -83,8 +89,10 @@
                     "-fdiagnostics-color=always",
                     "${workspaceFolder}/src/*.cpp",
                     "${workspaceFolder}/Libs/SuSDT/src/*.cpp",
+                    "${workspaceFolder}/Libs/SuDOs/src/*.cpp",
                     "-I${workspaceFolder}/include",
                     "-I${workspaceFolder}/Libs/SuSDT/include",
+                    "-I${workspaceFolder}/Libs/SuDOs/include",
                     "-o",
                     "${workspaceFolder}/Executables/main_debug"
                 ],
