@@ -1,6 +1,8 @@
 #ifndef GRAPHICS_INTERFACE_HPP
 #define GRAPHICS_INTERFACE_HPP
 
+#define MAX_CHAR_SIZE 40
+
 #include <cstdint>
 #include <cstddef>
 #include <atomic>
@@ -12,6 +14,11 @@ namespace co::PRIVATE_DETAILS{
         wchar_t* buffer;
         std::uint32_t current;
         std::uint32_t max;
+
+        WCHAR_T();
+        WCHAR_T(const wchar_t* buffer);
+        bool operator+(wchar_t* str);
+        bool operator=(wchar_t* str);
     };
 }
 
@@ -59,6 +66,15 @@ namespace co::Status{
         co::mouse mouse;
         std::uint32_t dt;
     };
+
+    struct Resolution{
+        std::uint32_t width;
+        std::uint32_t height;
+    };
+}
+
+namespace co::Status{
+    Resolution getDimensions() noexcept;
 }
 
 namespace co::Images{
@@ -69,7 +85,7 @@ namespace co::Engine{
     class FrameBuffer{
         public:
             FrameBuffer();
-            FrameBuffer(std::uint32_t w, std::uint32_t h);
+            FrameBuffer(std::uint32_t w, std::uint32_t h, const co::PRIVATE_DETAILS::WCHAR_T& title = L"FrameBuffer Engine");
             virtual ~FrameBuffer() noexcept;
             FrameBuffer(const FrameBuffer& source) = delete;
             FrameBuffer(FrameBuffer&& source) noexcept = delete;
@@ -106,9 +122,9 @@ namespace co::Engine{
             void startRecord(co::Status::Replay* buffer, std::size_t Frames);
             void stopRecord() noexcept;
         private: // we also keep a hidden virtual pointer for making this an abstraction, so an additional of 8 bytes are added at byte 0x0 offset
-            std::uint64_t keys_pressed[4];  // Input Event 8 - 39
-            std::uint64_t keys_held[4];     // Input Event 40 - 71
-            std::uint64_t keys_released[4]; // Input Event 72 - 103 
+            std::uint64_t keys_pressed[4]{};  // Input Event 8 - 39
+            std::uint64_t keys_held[4]{};     // Input Event 40 - 71
+            std::uint64_t keys_released[4]{}; // Input Event 72 - 103 
             co::PRIVATE_DETAILS::WCHAR_T titlebar;
             co::PRIVATE_DETAILS::native_handle* hconsole;
             co::Status::Replay* recording_buffer;
@@ -116,7 +132,7 @@ namespace co::Engine{
             const std::uint32_t ScreenWidth;  // Original Intended Size
             const std::uint32_t ScreenHeight; // Original Intended Size
             co::mouse mouse;
-            char padding[4];
+            char padding[4]{};
             struct alignas(64) SharedThread{
                 std::atomic<std::uint64_t> Frames_Rec;
                 std::atomic<co::Status::RecordingState> record_mode;

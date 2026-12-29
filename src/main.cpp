@@ -5,5 +5,8 @@
 #include <iostream>
 
 int main(){
+
+    auto vat = co::Status::getDimensions();
+    std::cout << vat.width << ':' << vat.height;
     return 0;
 }
