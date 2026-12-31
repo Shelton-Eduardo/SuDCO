@@ -370,6 +370,15 @@ namespace co{
         LeftControl = 0xA2, RightControl = 0xA3,
         LeftAlt     = 0xA4, RightAlt     = 0xA5
     };
+
+    enum class MouseButton : std::uint8_t {
+        Left = 0b0000'0001,
+        Right = 0b0000'0010,
+        Middle = 0b0000'0100,
+        Button4 = 0b0000'1000, // Side back
+        Button5 = 0b0000'1000, // Side forward
+        None    = 0b0000'0000
+    };
 }
 
 namespace co::Status{

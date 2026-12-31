@@ -8,18 +8,22 @@
 #endif
 #include <Windows.h>
 #include "sudco.hpp"
+#include "tm.hpp"
 
 namespace co::PRIVATE_DETAILS {
-    struct native_handle {
-        HANDLE hOriginalOut = INVALID_HANDLE_VALUE;
-        HANDLE hScreenBuffer = INVALID_HANDLE_VALUE;
-        HANDLE hInput = INVALID_HANDLE_VALUE;
-        HWND hwnd = nullptr;
-        CHAR_INFO* charBuffer = nullptr;
+    struct native_handle{
+        HANDLE hOriginalOut;
+        HANDLE hInput;
+        HANDLE hScreenBuffer;
+        HWND hwnd;
+        CHAR_INFO* charBuffer;
         CONSOLE_FONT_INFOEX originalFont{};
-        DWORD originalInputMode = 0;
-        LONG originalWindowStyle = 0;
-        SMALL_RECT writeRegion{};
+        DWORD originalInputMode;
+        LONG originalWindowStyle;
+        SMALL_RECT writeRegion;
+
+        native_handle();
+        ~native_handle() noexcept;
     };
 }
 
